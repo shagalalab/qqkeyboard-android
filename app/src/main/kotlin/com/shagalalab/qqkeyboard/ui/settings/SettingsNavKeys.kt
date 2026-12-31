@@ -14,3 +14,4 @@ sealed interface SettingsNavKey : NavKey
 @Serializable data object SuggestionStripSelection : SettingsNavKey
 @Serializable data object TopRowSelection : SettingsNavKey
 @Serializable data object DefaultLayoutSelection : SettingsNavKey
+@Serializable data object PersonalDictionary : SettingsNavKey

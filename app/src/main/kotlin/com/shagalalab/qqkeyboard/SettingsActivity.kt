@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -16,6 +17,7 @@ import com.shagalalab.qqkeyboard.ui.settings.DefaultLayoutScreen
 import com.shagalalab.qqkeyboard.ui.settings.DefaultLayoutSelection
 import com.shagalalab.qqkeyboard.ui.settings.HeightSelection
 import com.shagalalab.qqkeyboard.ui.settings.KeyboardHeightScreen
+import com.shagalalab.qqkeyboard.ui.settings.PersonalDictionary
 import com.shagalalab.qqkeyboard.ui.settings.Settings
 import com.shagalalab.qqkeyboard.ui.settings.SettingsScreen
 import com.shagalalab.qqkeyboard.ui.settings.SoundVolumeScreen
@@ -26,11 +28,15 @@ import com.shagalalab.qqkeyboard.ui.settings.ThemeSelection
 import com.shagalalab.qqkeyboard.ui.settings.ThemeSelectionScreen
 import com.shagalalab.qqkeyboard.ui.settings.TopRowModeScreen
 import com.shagalalab.qqkeyboard.ui.settings.TopRowSelection
+import com.shagalalab.qqkeyboard.ui.settings.UserDictionaryScreen
+import com.shagalalab.qqkeyboard.ui.settings.UserDictionaryViewModel
 import com.shagalalab.qqkeyboard.ui.settings.VibrationSelection
 import com.shagalalab.qqkeyboard.ui.settings.VibrationStrengthScreen
 import com.shagalalab.qqkeyboard.ui.theme.QqKeyboardTheme
 
 class SettingsActivity : ComponentActivity() {
+    private val userDictionaryViewModel: UserDictionaryViewModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -65,6 +71,7 @@ class SettingsActivity : ComponentActivity() {
                                 onTopRowModeClick = { backStack.add(TopRowSelection) },
                                 defaultLayoutMode = defaultLayoutMode,
                                 onDefaultLayoutClick = { backStack.add(DefaultLayoutSelection) },
+                                onDictionaryClick = { backStack.add(PersonalDictionary) },
                             )
                         }
                         entry<DefaultLayoutSelection> {
@@ -74,6 +81,12 @@ class SettingsActivity : ComponentActivity() {
                                     defaultLayoutMode = mode
                                     preferences.defaultLayoutMode = mode
                                 },
+                                onBackClick = { backStack.removeLastOrNull() },
+                            )
+                        }
+                        entry<PersonalDictionary> {
+                            UserDictionaryScreen(
+                                viewModel = userDictionaryViewModel,
                                 onBackClick = { backStack.removeLastOrNull() },
                             )
                         }

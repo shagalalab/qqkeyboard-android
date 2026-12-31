@@ -84,4 +84,20 @@
     <string name="settings_vibration_light">Tómen</string>
     <string name="settings_vibration_medium">Ortasha</string>
     <string name="settings_vibration_strong">Kúshli</string>
+    <string name="settings_dictionary">Jeke sózlik</string>
+    <string name="settings_dictionary_desc">Usınıslarda shıǵatuǵın óz sózlerińiz</string>
+
+    <!-- Personal Dictionary Screen -->
+    <string name="dictionary_search">Sóz izlew</string>
+    <string name="dictionary_add">Sóz qosıw</string>
+    <string name="dictionary_edit">Sózdi ózgertiw</string>
+    <string name="dictionary_save">Saqlaw</string>
+    <string name="dictionary_delete">Óshiriw</string>
+    <string name="dictionary_cancel">Biykarlaw</string>
+    <string name="dictionary_delete_confirm">«%1$s» sózi óshirilsin be?</string>
+    <string name="dictionary_source_manual">Ózińiz qosqan</string>
+    <string name="dictionary_source_learned">Jazıw barısında úyrenilgen</string>
+    <string name="dictionary_empty">Sózlik házirshe bos</string>
+    <string name="dictionary_not_found">Hesh nárse tabılmadı</string>
+    <string name="dictionary_word_rules">Probelsiz bir sóz, tek latın yaki tek kirill háripleri menen</string>
 </resources>

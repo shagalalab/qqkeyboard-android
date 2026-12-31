@@ -9,7 +9,7 @@ import com.shagalalab.qqkeyboard.keyboard.utils.kaaLowercase
 class SuggestionRepository(context: Context) {
 
     private val seed = SeedDictionary(context)
-    private val user = UserDictionary(context)
+    private val user = UserDictionary.getInstance(context)
 
     // Blocking — call from IO dispatcher
     fun getSuggestions(prefix: String, script: String, limit: Int = 5): List<String> {
@@ -59,8 +59,10 @@ class SuggestionRepository(context: Context) {
     fun getBigramPredictions(lastWord: String, script: String, limit: Int = 5): List<String> {
         if (lastWord.isEmpty()) return emptyList()
 
-        val seedResults = seed.queryBigrams(lastWord, script, 10)
-        val userResults = user.queryBigrams(lastWord, script, 10)
+        val lowerLastWord = lastWord.kaaLowercase()
+
+        val seedResults = seed.queryBigrams(lowerLastWord, script, 10)
+        val userResults = user.queryBigrams(lowerLastWord, script, 10)
 
         val scores = mutableMapOf<String, Int>()
         seedResults.forEach { (word, freq) -> scores[word] = freq }
@@ -74,13 +76,17 @@ class SuggestionRepository(context: Context) {
             .map { it.key }
     }
 
+    // Words are stored in lowercase, as in the seed dictionary, so that "Men" at the start of a
+    // sentence and "men" in the middle of one are a single entry. The suggestion strip restores
+    // the capitals to match what is being typed.
+
     // Blocking — call from IO dispatcher
     fun learnWord(word: String, script: String) {
-        user.learnWord(word, script)
+        user.learnWord(word.kaaLowercase(), script)
     }
 
     // Blocking — call from IO dispatcher
     fun learnBigram(prefix: String, nextWord: String, script: String) {
-        user.learnBigram(prefix, nextWord, script)
+        user.learnBigram(prefix.kaaLowercase(), nextWord.kaaLowercase(), script)
     }
 }

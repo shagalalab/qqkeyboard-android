@@ -19,6 +19,7 @@ import com.shagalalab.qqkeyboard.keyboard.model.TopRowMode
 import com.shagalalab.qqkeyboard.keyboard.preferences.KeyboardPreferences
 import com.shagalalab.qqkeyboard.keyboard.theme.KeyboardThemes
 import com.shagalalab.qqkeyboard.keyboard.utils.EmojiUtils
+import com.shagalalab.qqkeyboard.keyboard.utils.WORD_SPLIT_REGEX
 import com.shagalalab.qqkeyboard.keyboard.utils.kaaLowercase
 import com.shagalalab.qqkeyboard.keyboard.utils.kaaUppercase
 import kotlin.time.Duration.Companion.milliseconds
@@ -88,7 +89,6 @@ class KeyboardViewModel : ViewModel() {
         private const val SUGGESTION_DEBOUNCE_MS = 100L
         private val PUNCTUATION_BEFORE_SPACE = setOf(",", ".", "?", "!", "…", ";", ":", "»", "”", ")")
         private val PUNCTUATION_AUTO_SPACE = PUNCTUATION_BEFORE_SPACE + setOf("—")
-        private val WORD_SPLIT_REGEX = Regex("""[\s.,!?;:()\[\]{}"'«»—–…]""")
         private val DEFAULT_SUGGESTIONS_LATIN = listOf("men", "sálem", "sen")
         private val DEFAULT_SUGGESTIONS_CYRILLIC = listOf("мен", "сәлем", "сен")
         private val PERIOD_SPACE_PATTERN = Regex("""\.\s+$""")
